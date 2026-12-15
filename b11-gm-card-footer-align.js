@@ -1,0 +1,23 @@
+(function(){
+'use strict';
+if((location.pathname!=='/'&&location.pathname!=='/index.php')||(location.search&&location.search!=='?'))return;
+var reviews=[["Mehmet Fatih Bilgel","12-16 ekim arasında Doğu kafkasya turunda başta bize rehberlik eden Oğuzhan Hocaya çok çok teşekkür ederiz. Bize yaptığı detaylı açıklamalar ve anlatımda çok güzel anlatımlar yaptı ve samimi yaklaşımıyla bizi gerçekten çok mutlu etti. Bir sonraki tur düşüncemiz balkanlar olacağından dolayı Oğuzhan hocayı rehber olarak görmek çok isteriz,onunla tur yapmanın heyecanı şimdiden içimize doğdu. Teşekkür ederiz."],["Nesrin Çakır","3 Ekim 10 Ekim Balkanlar turumuzda bizlere eşlik eden Güleryüzlü ve başarılı bir ekip lideri ve rehberimiz sevgili Kübracım seninle her tura gözüm kapalı katılım sağlarım... Kaptanımız Aerel yanlış yazmadıysam dikkatli beyefendi ve bir o kadar sakin bir şöför en büyük şansımızdınız..."],["Gülşen Ulusaloğlu","Balkanlar turundan yeni döndük. Rehberimiz Kübraya çok teşekkür ediyoruz. Yaşına rağmen 48 kişiyi çok güzel idare etti. Sayesinde hiçbir sıkıntı yaşamadık,Kendisine o gülen yüzüne ışıltıyla bakan o güzel gözlerine tekrar tekrar teşekkür ederim"],["Berkay Yıldırım","İlgileri alakaları gerçekten çok güzeldi, ilk yurtdışı deneyimimizde baştan sona her konuda yanımızda olduğunu hissettirdiler herkese canı gönülden tavsiye ederim"],["Mehmet Acar","İspanya turundan yeni geldik tur her yönüyle çok güzeldi otellerin hepsi beklentimiz üzerindeydi Gezimoda herşey için teşekkür ederiz"]];
+function init(){
+if(document.getElementById('gm-google-reviews'))return;
+var egypt=Array.from(document.querySelectorAll('a[href="misir-turlari"],a[href="/misir-turlari"]')).find(function(a){return a.querySelector('.cat-box');});
+if(!egypt)return;var slot=egypt.parentElement,row=slot.parentElement;
+var far=row.querySelector('a[href="uzakdogu-turlari"],a[href="/uzakdogu-turlari"]');if(!far)return;
+function googleLogo(){var img=document.createElement('img');img.src='https://www.gstatic.com/images/branding/product/1x/googleg_32dp.png';img.alt='Google';img.width=18;img.height=18;img.className='gm-google-mark';return img;}
+var card=document.createElement('section');card.id='gm-google-reviews';card.setAttribute('aria-labelledby','gm-reviews-title');
+var heading=document.createElement('h2');heading.id='gm-reviews-title';heading.textContent='Misafir Yorumları';card.appendChild(heading);
+var note=document.createElement('p');note.className='gm-review-note';note.appendChild(googleLogo());var noteLabel=document.createElement("span");noteLabel.textContent="Google'daki yorumlarımız";note.appendChild(noteLabel);var countLabel=document.createElement("strong");countLabel.className="gm-review-count";countLabel.textContent="Toplam 303 adet 5★★★★★ yorum alınmıştır.";note.appendChild(countLabel);card.appendChild(note);
+var list=document.createElement('ul');reviews.forEach(function(r,index){
+var li=document.createElement('li'),person=document.createElement('div'),name=document.createElement('span'),stars=document.createElement('span'),quote=document.createElement('blockquote'),toggle=document.createElement('button');
+person.className='gm-review-person';name.textContent=r[0];stars.className='gm-review-stars';stars.textContent='★★★★★';stars.setAttribute('aria-label','5 üzerinden 5 yıldız');person.appendChild(name);var rating=document.createElement("span");rating.className="gm-review-rating";rating.appendChild(googleLogo());rating.appendChild(stars);person.appendChild(rating);quote.textContent=r[1];quote.id='gm-full-review-'+index;toggle.type='button';toggle.className='gm-review-toggle';toggle.textContent='Devamını oku';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',quote.id);toggle.setAttribute('aria-label',r[0]+' yorumunun devamını oku');
+toggle.addEventListener('click',function(){var wasOpen=li.classList.contains('gm-review-open');Array.from(list.children).forEach(function(other){other.classList.remove('gm-review-open');var b=other.querySelector('button');b.textContent='Devamını oku';b.setAttribute('aria-expanded','false');});if(!wasOpen){li.classList.add('gm-review-open');toggle.textContent='Daha az göster';toggle.setAttribute('aria-expanded','true');}});
+li.appendChild(person);li.appendChild(quote);li.appendChild(toggle);list.appendChild(li);
+});card.appendChild(list);
+slot.insertBefore(card,egypt);egypt.hidden=true;slot.classList.add('gm-review-slot');far.parentElement.classList.add('gm-review-hidden');row.classList.add('gm-review-grid');
+}
+init();
+})();
