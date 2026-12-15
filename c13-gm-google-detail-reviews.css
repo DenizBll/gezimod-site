@@ -1,0 +1,24 @@
+
+#comments.gm-guest-reviews{background:#fff;border:1px solid #cfe1f5;border-radius:22px;padding:26px;color:#173557;box-sizing:border-box;font-family:inherit}
+#comments.gm-guest-reviews *{box-sizing:border-box}
+#comments.gm-guest-reviews h3{font-size:26px;font-weight:800;line-height:1.25;margin:0 0 10px;padding:0 0 14px;border-bottom:1px solid #cfe1f5;color:#173557}
+#comments.gm-guest-reviews .gm-gr-note{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12px;line-height:1.5;color:#52708e}
+#comments.gm-guest-reviews .gm-gr-mark{width:18px!important;height:18px!important;display:inline-block;object-fit:contain}
+#comments.gm-guest-reviews ul{list-style:none!important;padding:0;margin:0}
+#comments.gm-guest-reviews li{margin:0;padding:15px 0;border-bottom:1px solid #d0ddf3;position:relative}
+#comments.gm-guest-reviews li:last-child{border-bottom:0}
+#comments.gm-guest-reviews .gm-gr-person{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:800;line-height:1.4}
+#comments.gm-guest-reviews .gm-gr-author{color:#173557;text-decoration:none;overflow-wrap:anywhere}
+#comments.gm-guest-reviews .gm-gr-rating{display:flex;align-items:center;gap:7px;flex-shrink:0}
+#comments.gm-guest-reviews .gm-gr-stars{color:#b77900;font-size:14px;letter-spacing:1px}
+#comments.gm-guest-reviews blockquote{font:inherit;font-size:14px;line-height:1.6;margin:7px 0 0;padding:0;border:0;color:#173557;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#comments.gm-guest-reviews li.gm-gr-open blockquote{display:block;-webkit-line-clamp:unset;overflow:visible}
+#comments.gm-guest-reviews .gm-gr-toggle{background:none;border:0;padding:6px 0 0;color:#0878df;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;cursor:pointer;min-height:32px}
+#comments.gm-guest-reviews .gm-gr-footer{display:block;font-size:13px;font-weight:700;color:#0878df;margin-top:10px;text-decoration:none}
+#comments.gm-guest-reviews button:focus-visible,#comments.gm-guest-reviews a:focus-visible{outline:2px solid #0878df;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){#comments.gm-guest-reviews li:hover blockquote{display:block;-webkit-line-clamp:unset;overflow:visible}}
+@media(max-width:600px){#comments.gm-guest-reviews{padding:18px;border-radius:18px}#comments.gm-guest-reviews h3{font-size:23px}#comments.gm-guest-reviews .gm-gr-person{font-size:13px}#comments.gm-guest-reviews blockquote{font-size:13px}}
+
+#comments.gm-guest-reviews .gm-gr-selection{font-size:11px;line-height:1.5;color:#52708e;margin:12px 0 0}
+
+#comments.gm-guest-reviews li[hidden]{display:none!important}#comments.gm-guest-reviews button.gm-gr-footer{background:#f2f8ff;border:1px solid #cfe1f5;border-radius:10px;padding:10px 16px;cursor:pointer;font-family:inherit;}

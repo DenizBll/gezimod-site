@@ -1,0 +1,30 @@
+
+.gm-sales-grid.gm-review-grid>.gm-review-slot{grid-column:3;grid-row:1 / span 2;display:flex;align-self:stretch;min-height:0}
+.gm-review-grid>.gm-review-hidden{display:none!important}
+.gm-review-slot>a[hidden]{display:none!important}
+#gm-google-reviews{box-sizing:border-box;width:100%;background:#fff;border:2px solid #056bff;border-radius:9px;padding:16px 16px 12px;color:#173557;font-family:inherit;box-shadow:0 5px 18px rgba(16,56,102,.06);display:flex;flex-direction:column}
+#gm-google-reviews *{box-sizing:border-box}
+#gm-google-reviews h2{font-family:inherit;font-size:24px;text-align:center;font-weight:800;line-height:1.25;color:#173557;margin:0 0 8px;letter-spacing:-.4px;border:1.5px solid #056bff;border-radius:6px;padding:10px 6px}
+#gm-google-reviews .gm-review-note{font-size:11px;line-height:1.4;text-align:center;margin:0 0 5px;color:#52708e}
+#gm-google-reviews ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;flex:1}
+#gm-google-reviews li{border-bottom:1px solid #d0ddf3;padding:9px 0;flex:1}
+#gm-google-reviews li:last-child{border-bottom:0}
+#gm-google-reviews .gm-review-person{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:800;line-height:1.4}
+#gm-google-reviews .gm-review-stars{color:#b77900;white-space:nowrap;letter-spacing:1px;font-size:13px}
+#gm-google-reviews blockquote{font:inherit;font-size:12px;line-height:1.45;margin:4px 0 0;padding:0;border:0;color:#173557;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#gm-google-reviews .gm-review-footer{font-size:11px;line-height:1.5;color:#52708e;margin-top:7px;text-align:center}
+#gm-google-reviews .gm-review-footer a{display:block;font-weight:700;color:#056bff;font-size:12px;margin:0 0 4px}
+@media(max-width:991px){.gm-sales-grid.gm-review-grid>.gm-review-slot{grid-column:1 / -1;grid-row:3}.gm-sales-grid.gm-review-grid>.gm-sales-japan{grid-column:2;grid-row:2}.gm-sales-grid.gm-review-grid>.gm-sales-dubai{grid-column:1;grid-row:2}#gm-google-reviews li{padding:12px 0}}
+#gm-google-reviews .gm-review-note{font-size:13px;margin:0 0 10px}
+#gm-google-reviews li{padding:12px 0}
+#gm-google-reviews blockquote{font-size:13px;line-height:1.5;white-space:pre-line}
+#gm-google-reviews .gm-review-open blockquote{display:block;overflow:visible;-webkit-line-clamp:unset}
+#gm-google-reviews .gm-review-toggle{display:block;background:transparent;border:0;padding:4px 0 0;font-family:inherit;font-size:12px;line-height:1.4;font-weight:700;color:#056bff;cursor:pointer;text-align:left}
+#gm-google-reviews .gm-review-toggle:focus-visible{outline:2px solid #056bff;outline-offset:3px}
+
+#gm-google-reviews .gm-review-note{display:flex;align-items:center;justify-content:center;gap:7px}
+#gm-google-reviews .gm-review-rating{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+#gm-google-reviews img.gm-google-mark{display:inline-block!important;width:18px!important;height:18px!important;max-width:none;object-fit:contain;vertical-align:middle}
+
+#gm-google-reviews .gm-review-note{flex-wrap:wrap;column-gap:6px;row-gap:4px}
+#gm-google-reviews .gm-review-count{font-size:12px;font-weight:700;color:#173557;white-space:nowrap}

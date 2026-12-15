@@ -1,0 +1,137 @@
+
+.gm-viya #tourProgram:before,.gm-viya #tourProgram:after{display:none!important}
+body.gm-viya{background:#f5f9fd;color:#173557}
+.gm-viya .tour-banner{height:auto!important;max-width:1170px;margin:20px auto 0;border:1px solid #d5e5f4;border-radius:22px;overflow:hidden;background:white;box-shadow:0 8px 28px #12375a08}
+.gm-viya .tour-banner>.row{margin:0;display:grid;grid-template-columns:1.2fr 1fr 1.2fr 1fr;gap:5px;height:260px;overflow:hidden}
+.gm-viya .tour-banner>.row>div{width:auto;padding:0;height:260px;overflow:hidden}
+.gm-viya .tour-banner>.row img{width:100%;height:100%;object-fit:cover}
+.gm-viya .tour-banner>.row .twoImg{display:grid;gap:5px;grid-template-rows:1fr 1fr}
+.gm-viya .tour-banner>.row .twoImg img{height:128px}
+.gm-viya .tour-banner .content{position:static!important;background:white!important;padding:24px 28px!important;color:#173557!important}
+.gm-viya .tour-banner .content:before,.gm-viya .tour-banner:after{display:none!important}
+.gm-viya .tour-banner .content .container{width:auto;padding:0}
+.gm-viya .tour-banner h1{font-size:28px!important;line-height:1.35!important;font-weight:750;color:#173557!important;text-shadow:none;margin:6px 0 16px!important;max-width:1000px}
+.gm-viya .tour-banner .content .col-lg-12>span{display:inline-flex;align-items:center;gap:7px;background:#f0f7fd;border:1px solid #d5e5f4;color:#173557;padding:8px 13px;border-radius:9px;margin:0 8px 4px 0;font-size:14px}
+.gm-viya .open-photo-modal-carousel{border:1px solid #cce2f6!important;background:#f0f7fd!important;color:#0878df!important;border-radius:9px;padding:8px 14px;font-weight:700}
+.gm-viya .gm-d-eyebrow{color:#009fdf;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.gm-viya .bread{background:transparent;padding:10px 0;color:#6c849c}
+.gm-viya .page-content{background:#f5f9fd!important}
+.gm-viya .pt-30{padding-top:12px!important}
+.gm-viya .tour-side,.gm-viya #tourProgram,.gm-viya #tourDates,.gm-viya #tourPhotos,.gm-viya #tourGezilecek,.gm-viya #tourKampanya,.gm-viya #tourNotes,.gm-viya #comments,.gm-viya #gm-d-services{background:#fff!important;border:1px solid #d5e5f4!important;border-radius:16px!important;box-shadow:none!important;padding:22px!important;margin-bottom:20px;scroll-margin-top:75px}
+.gm-viya .tour-side h4,.gm-viya h3{color:#173557!important;font-weight:750;line-height:1.4}
+.gm-viya h3{font-size:21px!important;margin:0 0 14px!important}
+.gm-viya .gm-d-helper{font-size:14px;color:#6d879f;margin:-6px 0 18px;line-height:1.6}
+.gm-viya .gm-d-calc{border-top:3px solid #009fdf!important}
+.gm-viya .gm-d-calc>.row{margin-left:-7px;margin-right:-7px}
+.gm-viya .gm-d-calc>.row>[class*=col-]{padding-left:7px;padding-right:7px}
+.gm-viya .gm-d-calc label{font-size:13px;color:#173557;margin-bottom:7px;font-weight:700}
+.gm-viya .selectbox,.gm-viya select,.gm-viya input:not([type=hidden]):not([type=checkbox]):not([type=radio]){border:1px solid #cfe2f4!important;border-radius:10px!important;background:#f4f9fe!important;color:#173557;box-shadow:none;min-height:46px}
+.gm-viya .selectbox{height:auto!important;min-height:66px;padding:10px 12px!important}
+.gm-viya .selectbox label{display:none}
+.gm-viya .selectbox p{margin:0!important}
+.gm-viya .selectbox-result-container{max-width:calc(100% - 14px);border-radius:12px;background:white;box-shadow:0 8px 28px #17355722}
+.gm-viya .selectbox-result{max-height:290px!important;overflow-y:auto;border:1px solid #cfe2f4!important;border-radius:10px}
+.gm-viya .selectbox-result li{padding:12px!important;border-bottom:1px solid #e5edf5}
+.gm-viya .selectbox-result li:hover{background:#eef7ff;color:#0878df}
+.gm-viya .available-limit{font-size:11px!important;border-radius:5px;padding:2px 5px!important}
+.gm-viya #priceCalc-btn,.gm-viya .turrezbutton,.gm-viya #priceCalc-bt{background:#0878df!important;color:#fff!important;border:0!important;border-radius:10px!important;font-size:15px;font-weight:700;min-height:46px;box-shadow:none!important}
+.gm-viya #priceCalc-btn{height:66px;width:100%;padding:10px!important}
+.gm-viya .turrezbutton{display:block;padding:13px!important}
+.gm-viya #priceCalc-btn:hover,.gm-viya .turrezbutton:hover,.gm-viya #priceCalc-bt:hover,.gm-viya .open-photo-modal-carousel:hover{background:#063b70!important;color:white!important}
+.gm-viya :is(button,a,select,input,summary):focus-visible{outline:3px solid #009fdf!important;outline-offset:3px}
+.gm-viya .otelfiyatsablon{border-top:1px solid #dbe8f5;margin-top:18px;padding-top:15px}
+.gm-viya .otelfiyatsablon .fiyat{color:#173557;font-size:24px;font-weight:800;margin-bottom:12px}
+.gm-viya .tour-tabb{background:transparent!important;margin:0 0 18px!important;padding:0!important;position:static!important;width:100%!important}
+.gm-viya .tour-tabb ul{display:flex;flex-wrap:wrap;gap:7px;border:0!important;padding:0!important;margin:0!important}
+.gm-viya .tour-tabb li{float:none!important;margin:0!important;padding:0!important}
+.gm-viya .tour-tabb li a{display:block;background:#fff;border:1px solid #d4e4f4!important;border-radius:9px;padding:10px 12px!important;font-size:12px;color:#31536f;text-transform:none!important;font-weight:700}
+.gm-viya .tour-tabb li a:hover,.gm-viya .tour-tabb li a.active{background:#0878df!important;color:#fff!important}
+.gm-viya .tour-tabb>.onePersonPrice,.gm-viya .tour-tabb>.reservationScroll{display:none!important}
+.gm-viya #tourProgram>p{font-size:16px;line-height:1.8;color:#52708a}
+.gm-viya #tourProgram>ul{display:grid;gap:8px;padding:0;margin:0 0 24px;list-style:none}
+.gm-viya #tourProgram>ul>li{background:#f1f8fe;border-radius:9px;padding:12px 14px;font-size:14px;color:#31536f}
+.gm-viya #tourProgram>ul>li:before{content:'✓';color:#009fdf;font-weight:800;margin-right:9px}
+.gm-viya .tour-program-list.gm-d-program{height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important;margin:0!important}
+.gm-viya .gm-d-program:after,.gm-viya .gm-d-program>.li:before{display:none!important}
+.gm-viya .gm-d-program>li{padding:0!important;border:0!important;margin:0!important}
+.gm-viya .gm-d-program .day,.gm-viya .gm-d-program .title{display:none!important}
+.gm-viya .gm-d-program .text{padding:0!important;margin:0!important;max-height:none!important}
+.gm-viya .gm-d-day{border:1px solid #d5e5f4;border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff}
+.gm-viya .gm-d-day summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:15px;font-size:14px;font-weight:750;line-height:1.5;list-style:none;color:#173557}
+.gm-viya .gm-d-day summary::-webkit-details-marker{display:none}
+.gm-viya .gm-d-day summary:after{content:'+';font-size:22px;color:#0878df;margin-left:auto}
+.gm-viya .gm-d-day[open] summary:after{content:'−'}
+.gm-viya .gm-d-day[open] summary{background:#eef7ff;border-bottom:1px solid #d5e5f4}
+.gm-viya .gm-d-day summary b{display:flex;flex-shrink:0;width:34px;height:34px;align-items:center;justify-content:center;background:#0878df;color:#fff;border-radius:9px}
+.gm-viya .gm-d-day-content{padding:17px}
+.gm-viya .gm-d-day-content p{font-family:inherit!important;font-size:14px!important;line-height:1.85!important;text-align:left!important;color:#46627a;margin-bottom:12px!important}
+.gm-viya .gm-d-side .form-title{font-size:19px;margin:0 0 17px}
+.gm-viya .gm-d-side .price-box{background:#eef7ff;border:1px solid #d5e5f4;border-radius:12px;padding:15px;margin:0 0 20px;color:#173557}
+.gm-viya .gm-d-side .price-box .prc{color:#173557!important;font-size:28px!important}
+.gm-viya .gm-d-services-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gm-viya .gm-d-services-grid h4{font-size:16px;color:#173557;font-weight:750;margin:0 0 12px}
+.gm-viya .gm-d-services-grid ul{padding:0;list-style:none;margin:0}
+.gm-viya .gm-d-services-grid li{font-size:14px;line-height:1.7;padding:8px 0;border-bottom:1px solid #eaf0f6;color:#46627a}
+.gm-viya .gm-d-services-grid>div{background:#f5faff;border-radius:12px;padding:17px}
+.gm-viya #gm-tour-contact .gm-tab{background:#0878df!important}
+@media(max-width:1199px){.gm-viya .tour-banner{max-width:calc(100% - 30px)}}
+@media(max-width:767px){.gm-viya .tour-banner{margin:12px auto 0;border-radius:15px}.gm-viya .tour-banner>.row{height:210px;display:block}.gm-viya .tour-banner>.row>div{height:210px;width:100%}.gm-viya .tour-banner>.row>.hidden-xs{display:none!important}.gm-viya .tour-banner .content{padding:18px!important}.gm-viya .tour-banner h1{font-size:22px!important;line-height:1.4!important}.gm-viya .tour-banner .content .col-lg-12>span{font-size:12px;padding:7px 9px}.gm-viya .bread{font-size:11px}.gm-viya .tour-side,.gm-viya #tourProgram,.gm-viya #tourDates,.gm-viya #tourPhotos,.gm-viya #tourGezilecek,.gm-viya #tourKampanya,.gm-viya #tourNotes,.gm-viya #comments,.gm-viya #gm-d-services{padding:17px!important;border-radius:13px!important}.gm-viya .gm-d-calc>.row{display:flex;flex-wrap:wrap;row-gap:12px}.gm-viya .gm-d-calc>.row>.col-md-4{width:100%}.gm-viya .gm-d-calc>.row>.col-md-2{width:50%}.gm-viya .gm-d-calc>.row>.col-md-3{width:100%}.gm-viya .gm-d-calc>.row>.col-md-3>label{display:none}.gm-viya #priceCalc-btn{height:48px}.gm-viya .gm-d-services-grid{grid-template-columns:1fr}.gm-viya .tour-tabb ul{gap:6px}.gm-viya .tour-tabb li a{font-size:12px;padding:9px!important}.gm-viya .gm-d-day summary{padding:12px;font-size:13px}.gm-viya #gm-tour-contact{max-width:calc(100vw - 15px)}}
+.gm-viya .tour-banner>.row:before,.gm-viya .tour-banner>.row:after{display:none!important}.gm-viya .gm-d-side{margin-top:0!important}.gm-viya .gm-d-side .price-box .prc{display:block!important;line-height:1.4}.gm-viya .gm-d-side .price-box small{font-size:12px}
+.gm-viya .tour-tabb,.gm-viya .tour-tabb.fixed{height:auto!important;box-shadow:none!important;min-height:0!important}.gm-viya .tour-tabb ul{position:static!important;transform:none!important;width:100%!important;float:none!important;left:auto!important;top:auto!important}.gm-viya .gm-d-side .price-box .price{width:100%!important;float:none!important;text-align:left!important}.gm-viya .gm-d-side .price-box .prc{white-space:nowrap}.gm-viya .gm-d-side .price-box small{display:block;white-space:normal}.gm-viya .gm-d-side .price-box .tl:empty{display:none}
+.gm-viya .gm-d-program:before,.gm-viya .gm-d-program>li:before,.gm-viya .gm-d-program>li:after{display:none!important}.gm-viya .tour-tabb{display:block!important}.gm-viya .gm-d-side .row a{border-radius:9px!important;background:#f0f7fd!important;color:#0878df!important;border:1px solid #cfe2f4!important;font-weight:700}.gm-viya .gm-d-side .row a:hover{background:#063b70!important;color:#fff!important}
+
+.gm-viya .tour-banner>.row{grid-template-columns:repeat(4,1fr)!important;height:250px;gap:6px}
+.gm-viya .tour-banner>.row>div,.gm-viya .tour-banner>.row .twoImg{height:250px;display:block!important}
+.gm-viya .tour-banner>.row .twoImg img{height:100%!important}.gm-viya .tour-banner>.row .twoImg img+img{display:none!important}
+.gm-viya #gallery ul{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0;margin:0}.gm-viya #gallery li{width:auto!important;margin:0!important;list-style:none}.gm-viya #gallery li:nth-child(n+5){display:none}.gm-viya #gallery img{width:100%;height:140px;object-fit:cover;border-radius:12px}
+.gm-viya .gm-d-side{border-top:4px solid #009fdf!important;box-shadow:0 12px 34px #1735570b!important;padding:20px!important}
+.gm-viya .gm-d-side .price-box{background:linear-gradient(120deg,#063b70,#0878df)!important;border:0!important;color:white!important;padding:20px!important;margin:-2px -2px 20px!important}
+.gm-viya .gm-d-side .price-box .prc,.gm-viya .gm-d-side .price-box .prc *{color:#fff!important}.gm-viya .gm-d-side .price-box small{color:#fff!important;opacity:1!important}.gm-viya .gm-d-side .price-box .prc>.a{font-size:32px!important;font-weight:800}.gm-viya .gm-d-side .price-box .per-person{opacity:1;font-size:12px;color:#fff!important}
+.gm-viya .gm-d-side .form-title{text-align:left!important;font-size:20px!important;line-height:1.4}.gm-viya .gm-d-side form label{font-size:12px;font-weight:700;color:#4f6d87;margin:10px 0 7px}
+.gm-viya .gm-d-side input{height:48px;padding:12px!important;font-size:14px!important;background:white!important}.gm-viya .gm-d-side input:focus{border-color:#0878df!important;background:#f6fbff!important}
+.gm-viya .gm-d-side .selectbox{position:relative;background:#f0f7ff!important;cursor:pointer;border:1px solid #b8d7f2!important;padding:13px 30px 13px 12px!important}.gm-viya .gm-d-side .selectbox:after{content:'⌄';position:absolute;right:12px;top:15px;color:#0878df;font-size:20px}.gm-viya .gm-d-side .available-limit{display:inline-block;margin-top:5px;background:#e8f5f8!important;color:#167488!important}
+.gm-viya .gm-d-side .selectbox-result-container{max-width:100%;box-shadow:none;margin:7px 0 12px}.gm-viya .gm-d-side .selectbox-result{max-height:210px!important;box-shadow:0 8px 20px #17355709}.gm-viya .gm-d-side .selectbox-result li{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12px}.gm-viya .gm-d-side .selectbox-result .tour-date{width:100%;font-weight:700}.gm-viya .gm-d-side .selectbox-result .tour-price{color:#0878df;font-size:14px;font-weight:750}
+.gm-viya .gm-d-side #priceCalc-bt{width:100%;height:49px;margin-top:13px}.gm-viya .gm-d-calc{box-shadow:0 10px 28px #17355706!important}.gm-viya .gm-d-calc .otelfiyatsablon{background:#f1f7fd;border-radius:12px;padding:16px!important}.gm-viya .gm-d-calc select{cursor:pointer}.gm-viya .gm-d-helper{line-height:1.6}
+.gm-viya .gm-route-intro{font-size:14px;color:#66819a;line-height:1.7;margin:0 0 18px}.gm-viya .gm-route-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gm-viya .gm-route-card{border:1px solid #d5e5f4;background:#f8fbff;border-radius:12px;padding:15px;display:flex;gap:12px;align-items:flex-start}.gm-viya .gm-route-card>b{background:#e0f0fd;color:#0878df;flex:0 0 30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:12px}.gm-viya .gm-route-card h4{font-size:15px;margin:0 0 6px;font-weight:750;color:#173557}.gm-viya .gm-route-card p{font-size:12px;line-height:1.65;color:#68829a;margin:0}.gm-viya .gm-route-card button{background:none;border:0;color:#0878df;font-size:12px;font-weight:700;padding:8px 0 0;cursor:pointer}.gm-viya .gm-route-card button:hover{color:#063b70}
+.gm-viya .gm-map-shell{border:1px solid #d5e5f4;border-radius:13px;margin-top:18px;overflow:hidden;background:#eef7ff}.gm-viya .gm-map-head{padding:17px;display:flex;align-items:center;justify-content:space-between;gap:14px}.gm-viya .gm-map-head strong{display:block;font-size:16px}.gm-viya .gm-map-head small{display:block;color:#68829a;margin-top:4px}.gm-viya .gm-map-toggle{border:0;border-radius:9px;background:#0878df;color:white;font-weight:700;padding:12px 16px;cursor:pointer;white-space:nowrap}.gm-viya .gm-map-toggle:hover{background:#063b70}.gm-viya .gm-map-panel iframe{display:block;width:100%;height:380px;border:0}.gm-viya .gm-map-caption{padding:12px 16px;background:white;color:#68829a;font-size:12px}
+@media(max-width:767px){.gm-viya .tour-banner>.row{display:grid!important;grid-template-columns:1fr 1fr!important;height:240px!important;grid-template-rows:1fr 1fr}.gm-viya .tour-banner>.row>div,.gm-viya .tour-banner>.row>.hidden-xs,.gm-viya .tour-banner>.row .twoImg{display:block!important;height:117px!important;width:100%}.gm-viya .tour-banner>.row img{height:117px!important}.gm-viya #gallery ul{grid-template-columns:1fr 1fr}.gm-viya .gm-route-grid{grid-template-columns:1fr}.gm-viya .gm-map-head{align-items:flex-start;flex-direction:column}.gm-viya .gm-map-toggle{width:100%}.gm-viya .gm-map-panel iframe{height:300px}}
+
+.gm-viya #gm-v-summary,.gm-viya #gm-v-route{background:white;border:1px solid #d5e5f4;border-radius:16px;padding:22px;margin-bottom:20px}.gm-viya .gm-d-day-content *{font-family:inherit!important;color:#46627a!important;font-size:14px!important;line-height:1.85!important;text-align:left!important}.gm-viya .gm-d-day-content{overflow-wrap:anywhere}.gm-viya .gm-map-head{cursor:pointer;font-weight:700;color:#0878df}.gm-viya .gm-d-services-grid{overflow-wrap:anywhere}.gm-viya .gm-v-stops{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}.gm-viya .gm-v-stops button{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #d5e5f4;border-radius:9px;background:#f4f9fe;color:#173557;font:600 12px/1.4 inherit;cursor:pointer;min-height:38px}.gm-viya .gm-v-stops button span{background:#e2f0fc;color:#0878df;border-radius:6px;padding:2px 5px;font-size:10px}.gm-viya .gm-v-stops button:hover,.gm-viya .gm-v-stops button[aria-pressed=true]{background:#0878df;color:#fff}.gm-viya .gm-map-head{flex-wrap:wrap;gap:12px}.gm-viya .gm-v-map-actions{display:flex;gap:8px}.gm-viya .gm-map-all{border:1px solid #cfe2f4;border-radius:9px;padding:11px 14px;background:#fff;color:#0878df;cursor:pointer;font-weight:700}.gm-viya .gm-v-map-host iframe{display:block;width:100%;height:410px;border:0}.gm-viya #gm-v-map-panel[hidden]{display:none!important}.gm-viya .gm-map-caption{margin:0;line-height:1.5}@media(max-width:767px){.gm-viya .gm-v-stops{gap:6px}.gm-viya .gm-v-stops button{font-size:11px;padding:7px 9px}.gm-viya .gm-v-map-actions{width:100%}.gm-viya .gm-v-map-actions button{flex:1;width:auto}.gm-viya .gm-v-map-host iframe{height:340px}.gm-viya .gm-map-head{padding:13px}}.gm-related-categories{margin-top:22px;padding-top:18px;border-top:1px solid #d5e5f4}.gm-related-categories h4{font-size:17px!important;line-height:1.4;margin:0 0 12px!important;color:#173557}.gm-related-categories nav{display:grid;gap:8px}.gm-viya .gm-related-categories a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 14px;border-radius:10px;background:#0878df;color:#fff!important;font-size:14px;font-weight:600;text-decoration:none}.gm-viya .gm-related-categories a:hover{background:#009fdf}.gm-related-categories a:focus-visible{outline:3px solid #173557;outline-offset:3px}
+/* Proportional primary and converted prices */
+.gm-viya .gm-d-side .price-box .price{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:10px}
+.gm-viya .gm-d-side .price-box .prc{float:none!important;width:auto!important;min-width:0;font-size:22px!important;line-height:1.2!important}
+.gm-viya .gm-d-side .price-box .prc>.a{font-size:32px!important;font-weight:800!important}
+.gm-viya .gm-d-side .price-box .prc>.b,.gm-viya .gm-d-side .price-box .prc>.c{font-size:20px!important;font-weight:700!important}
+.gm-viya .gm-d-side .price-box .prc small{font-size:12px!important;font-weight:400!important;line-height:1.5;margin-top:5px}
+.gm-viya .gm-d-side .price-box .per-person{display:block;margin-bottom:8px;font-size:12px!important}
+.gm-viya .gm-d-side .price-box .tl{float:none!important;position:static!important;width:auto!important;min-width:0;display:block!important;flex:0 0 auto;white-space:nowrap;border-left:1px solid rgba(255,255,255,.45);padding:12px 0 12px 10px;margin:0!important;line-height:1.3!important;font-size:18px!important;font-weight:600!important;color:#cdeaff!important}
+.gm-viya .gm-d-side .price-box .tl>span{font-size:inherit!important;font-weight:inherit!important;color:inherit!important}
+.gm-viya .gm-d-side .price-box .tl:empty{display:none!important}
+
+/* Compact booking controls */
+.gm-viya #gm-d-booking{padding:18px!important;margin-bottom:14px!important}
+.gm-viya #gm-d-booking>h3{font-size:20px!important;line-height:1.3;margin:0 0 5px!important}
+.gm-viya #gm-d-booking>.gm-d-helper{font-size:13px;line-height:1.5;margin:0 0 12px!important}
+.gm-viya #gm-d-booking>.row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:0!important}
+.gm-viya #gm-d-booking>.row:before,.gm-viya #gm-d-booking>.row:after{display:none}
+.gm-viya #gm-d-booking>.row>[class*=col-]{padding:0!important;float:none!important;margin:0!important}
+.gm-viya #gm-d-booking>.row>.col-md-4{flex:1 1 220px;width:auto}
+.gm-viya #gm-d-booking>.row>.col-md-2{flex:0 1 96px;width:96px}
+.gm-viya #gm-d-booking>.row>.col-md-3{flex:0 0 auto;width:auto}
+.gm-viya #gm-d-booking>.row>.col-md-12{flex:0 0 100%;width:100%}
+.gm-viya #gm-d-booking label{margin-bottom:5px;font-size:12px}
+.gm-viya #gm-d-booking select,.gm-viya #gm-d-booking .selectbox,.gm-viya #priceCalc-btn{height:44px!important;min-height:44px!important;padding:10px 12px!important;font-size:14px!important;line-height:22px!important}
+.gm-viya #gm-d-booking .selectbox:has(.available-limit:not([style*="display: none"])){height:auto!important}
+.gm-viya #priceCalc-btn{width:auto!important;padding:10px 18px!important;margin:0!important}
+.gm-viya #gm-d-booking .otelfiyatsablon{margin:2px 0 0!important;padding:12px!important}
+.gm-viya #gm-d-booking .otelfiyatsablon .oda{font-size:13px!important;line-height:1.45}
+.gm-viya #gm-d-booking .otelfiyatsablon .fiyat{font-size:20px!important;line-height:1.4}
+.gm-viya #gm-d-booking .otelfiyatsablon .fiyat span{font-size:inherit!important}
+.gm-viya #gm-d-booking .satinal{margin:10px 0 0!important;text-align:right}
+.gm-viya #gm-d-booking .turrezbutton{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:auto!important;min-height:40px!important;padding:9px 18px!important;font-size:14px!important;line-height:22px!important;margin:0!important}
+.gm-viya .tour-tabb{margin-bottom:14px!important}.gm-viya .tour-tabb li a{width:auto!important;min-width:0!important;min-height:40px;line-height:20px!important;padding:9px 12px!important}
+.gm-viya .gm-d-side>h4{font-size:18px!important;line-height:1.4;margin:12px 0!important}
+.gm-viya .gm-d-side .selectbox{min-height:46px!important;padding:10px 30px 10px 12px!important}
+.gm-viya .gm-d-side .selectbox-result li{padding:9px 12px!important}
+@media(max-width:767px){.gm-viya #gm-d-booking{padding:15px!important}.gm-viya #gm-d-booking>.row>.col-md-4{flex-basis:100%}.gm-viya #gm-d-booking>.row>.col-md-2{flex:1 1 85px}.gm-viya #gm-d-booking .otelfiyatsablon .fiyat{text-align:left;margin-top:7px}.gm-viya #gm-d-booking .satinal{text-align:left}.gm-viya .tour-tabb li a{min-height:44px;padding:11px 10px!important}}
+.gm-viya #gm-d-booking .turrezbuttonhata{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:auto!important;min-width:0!important;max-width:100%;min-height:44px!important;padding:10px 18px!important;font-size:14px!important;font-weight:700;line-height:22px!important;margin:0!important;background:#0878df!important;color:#fff!important;border:0!important;border-radius:10px!important;text-align:center!important;cursor:pointer}.gm-viya #gm-d-booking .turrezbuttonhata:hover{background:#063b70!important}.gm-viya #gm-d-booking .otelfiyatsablon:has(.turrezbuttonhata) .satinal{margin-top:6px!important}.gm-viya #gm-d-booking .otelfiyatsablon:has(.turrezbuttonhata) .info,.gm-viya #gm-d-booking .otelfiyatsablon:has(.turrezbuttonhata) .buy{min-height:0!important;padding-top:0!important;padding-bottom:0!important}.gm-viya .gm-d-side .selectbox .tour-date{font-size:15px!important;font-weight:700!important;color:#173557!important;line-height:1.5!important}.gm-viya .gm-d-side .selectbox-result .tour-date{font-size:14px!important;font-weight:700!important;color:#173557!important;line-height:1.5!important}.gm-viya .gm-d-side .selectbox-result .tour-price,.gm-viya .gm-d-side .selectbox-result .tour-price span{font-size:16px!important;font-weight:750!important;line-height:1.4!important;color:#0878df!important}.gm-viya .gm-d-side .selectbox-result li{gap:3px!important}.gm-viya .gm-d-side form label{font-size:13px!important;font-weight:700!important;color:#31536f!important}.gm-related-label{min-width:0;overflow-wrap:anywhere}.gm-related-count{font-size:.92em;font-weight:500;white-space:nowrap;color:#e0f1ff}.gm-related-categories a>span[aria-hidden]{flex-shrink:0}.gm-related-count{display:inline-block;margin-inline-start:6px}.gm-similar-tours{margin-top:20px;padding-top:18px;border-top:1px solid #d5e5f4}.gm-similar-tours>h4{margin:0 0 4px!important}.gm-similar-tours>p{font-size:12px;color:#617b92;margin:0 0 12px}.gm-similar-list{display:grid;gap:10px}.gm-viya .gm-similar-card{display:flex;gap:11px;padding:9px;border:1px solid #d5e5f4;border-radius:12px;background:#f5f9fd;text-decoration:none!important;align-items:center;transition:background .15s,border-color .15s}.gm-similar-card:hover{background:#eaf5ff!important;border-color:#009fdf!important}.gm-similar-card:focus-visible{outline:3px solid #009fdf;outline-offset:2px}.gm-similar-card img{width:88px;height:88px;flex:0 0 88px;object-fit:cover;border-radius:8px;background:#e4eef7}.gm-similar-copy{min-width:0;display:flex;flex-direction:column;gap:7px}.gm-similar-copy strong{font-size:12px;line-height:1.45;color:#173557;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:650}.gm-similar-cta{font-size:12px;font-weight:700;color:#0878df}@media(max-width:991px){.gm-similar-tours{display:none!important}}

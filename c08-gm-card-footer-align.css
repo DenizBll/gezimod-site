@@ -1,0 +1,33 @@
+
+.gm-sales-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 30px;margin-left:0!important;margin-right:0!important;margin-bottom:20px}
+.gm-sales-grid:before,.gm-sales-grid:after{display:none!important}
+.gm-sales-grid>.col-md-4{width:auto!important;float:none!important;padding:0!important;margin:0!important;min-width:0}
+.gm-sales-grid>.gm-sales-replaced{display:none!important}
+.gm-sales-grid>.gm-sales-slot{grid-column:1;grid-row:1 / span 2;align-self:start}
+.gm-sales-slot>a[hidden]{display:none!important}
+.gm-sales-grid>.gm-sales-dubai{grid-column:2;grid-row:1}.gm-sales-grid>.gm-sales-egypt{grid-column:3;grid-row:1}.gm-sales-grid>.gm-sales-japan{grid-column:2;grid-row:2}.gm-sales-grid>.gm-sales-fareast{grid-column:3;grid-row:2}
+#gm-recent-sales{box-sizing:border-box;width:100%;background:#fff;border:2px solid #056bff;border-radius:9px;padding:16px 16px 12px;color:#173557;font-family:inherit;box-shadow:0 5px 18px rgba(16,56,102,.06)}
+#gm-recent-sales *{box-sizing:border-box}
+#gm-recent-sales h2{font-family:inherit;font-size:24px;text-align:center;font-weight:800;line-height:1.25;color:#173557;margin:0 0 8px;letter-spacing:-.4px;border:1.5px solid #056bff;border-radius:6px;padding:10px 6px}
+#gm-recent-sales ul{list-style:none;padding:0;margin:0}
+#gm-recent-sales li{margin:0;padding:0;border-bottom:1px solid #d0ddf3}
+#gm-recent-sales li:last-child{border-bottom:0}
+#gm-recent-sales a.gm-sale-link{display:flex;gap:12px;align-items:flex-start;width:100%;padding:15px 0 13px;color:#173557;text-decoration:none;background:transparent;outline-offset:4px}
+#gm-recent-sales li:last-child a.gm-sale-link{padding-bottom:4px}
+#gm-recent-sales a.gm-sale-link:hover .gm-sale-cta{text-decoration:underline}
+#gm-recent-sales a.gm-sale-link:focus-visible{outline:2px solid #056bff;border-radius:3px}
+#gm-recent-sales .gm-sale-bed{color:#056bff;font-size:20px;line-height:22px;flex:0 0 20px;padding-top:1px}
+#gm-recent-sales .gm-sale-content{display:block;flex:1;min-width:0}
+#gm-recent-sales .gm-sale-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:800;line-height:1.4;color:#173557}
+#gm-recent-sales .gm-sale-cta{display:block;font-size:12px;line-height:1.4;font-weight:700;color:#056bff;margin:3px 0 8px}
+#gm-recent-sales .gm-sale-meta{display:flex;align-items:center;gap:9px;white-space:nowrap}
+#gm-recent-sales .gm-sale-rooms{display:inline-block;background:#eaf5ef;color:#276548;font-size:11px;font-weight:700;line-height:1.5;padding:4px 7px;border-radius:5px}
+#gm-recent-sales .gm-sale-time{display:inline-flex;align-items:center;gap:4px;color:#173557;font-size:11px;line-height:1.5;font-weight:700}
+#gm-recent-sales .gm-sale-time i{font-size:12px}
+@media(max-width:991px){.gm-sales-grid{grid-template-columns:1fr;gap:20px}.gm-sales-grid>.gm-sales-slot,.gm-sales-grid>.gm-sales-dubai,.gm-sales-grid>.gm-sales-egypt,.gm-sales-grid>.gm-sales-japan,.gm-sales-grid>.gm-sales-fareast{grid-column:auto;grid-row:auto}.gm-sales-grid>.gm-sales-slot{order:-1}#gm-recent-sales{max-width:none}#gm-recent-sales .gm-sale-name{font-size:16px}}
+@media(max-width:359px){#gm-recent-sales{padding:14px 12px 12px}#gm-recent-sales h2{font-size:21px}#gm-recent-sales a.gm-sale-link{gap:8px}#gm-recent-sales .gm-sale-meta{gap:6px}#gm-recent-sales .gm-sale-rooms{padding:4px 5px}}
+@media(min-width:992px){.gm-sales-grid>.gm-sales-slot{align-self:stretch;display:flex;min-height:0}#gm-recent-sales{display:flex;flex-direction:column;flex:1;min-height:0}#gm-recent-sales ul{display:flex;flex-direction:column;flex:1;min-height:0}#gm-recent-sales li{display:flex;flex:1;min-height:0}#gm-recent-sales a.gm-sale-link{align-items:center;padding:10px 0}#gm-recent-sales li:last-child a.gm-sale-link{padding-bottom:10px}}
+
+#gm-recent-sales .gm-sales-empty{display:flex;align-items:center;justify-content:center;padding:24px 12px;font-size:14px;line-height:1.6;text-align:center;color:#52708e;border:0}
+
+@media(max-width:991px){.gm-sales-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.gm-sales-grid>.gm-sales-slot{grid-column:1 / -1;grid-row:1}.gm-sales-grid>.gm-sales-dubai{grid-column:1;grid-row:2}.gm-sales-grid>.gm-sales-egypt{grid-column:2;grid-row:2}.gm-sales-grid>.gm-sales-japan{grid-column:1;grid-row:3}.gm-sales-grid>.gm-sales-fareast{grid-column:2;grid-row:3}}
