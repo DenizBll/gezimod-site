@@ -96,145 +96,102 @@
 </div></div>
 
 <script>
-// ---------- ROTA: her durak bir kamera noktası ----------
-// mode: hangi araçla gelindiği · dur: oraya varış süresi (sn) · hold: orada dönerek bekleme (sn)
+// ================= ROTA =================
+// Her durak: görünen kamera (range metre, tilt derece). fly: oraya gidiş süresi (sn). Kamera yönü otomatik: gidiş yönüne bakar.
 const PLANE='M2 13.5l8-1.5 4-8h2l-1.5 8 5.5-1 1.5-2h1.5l-1 3.5 1 3.5H21.5L20 14l-5.5-1L16 21h-2l-4-8-8-1.5z';
 const BUS='M5 4h14a2 2 0 012 2v11h-2v2h-3v-2H8v2H5v-2H3V6a2 2 0 012-2zm1 3v5h12V7H6z';
 const TRAIN='M3 16C3 8 8 5 16 5h5v11H3zm9-8v4h7V8h-7zM2 18h20v2H2z';
 const WALK='M13 4a2 2 0 110 4 2 2 0 010-4zm-3 5l3-1 3 3 3 1-1 2-4-1-1 3 3 3v5h-2v-4l-3-3-2 7H7l3-11-2 1v3H6V9z';
-const K=[
- {lat:41.262,lng:28.742,alt:0,range:2600,tilt:62,heading:300,dur:0,hold:1.6,day:0,st:'İstanbul',kick:'1. GÜN · 15:50',title:'İstanbul',sub:'TK50 ile Tokyo Narita’ya kalkış.',mode:['plane','THY TK50 · İstanbul → Tokyo']},
- {lat:42.5,lng:40,alt:0,range:1600000,tilt:25,heading:75,dur:1.7,hold:0,mode:['plane','11 saat 5 dakika uçuş'],flight:1},
- {lat:44,lng:100,alt:0,range:5200000,tilt:10,heading:90,dur:1.6,hold:0,flight:1},
- {lat:35.9,lng:139.9,alt:0,range:1200000,tilt:30,heading:120,dur:1.6,hold:0,flight:1},
- {lat:35.6595,lng:139.7005,alt:40,range:650,tilt:68,heading:35,dur:1.7,hold:3.4,day:1,st:'Tokyo',kick:'2. GÜN · SABAH',title:'Shibuya',sub:'Dünyanın en kalabalık kavşağı ve Hachiko heykeli.',mode:['walk','Şehir turu']},
- {lat:35.6586,lng:139.7454,alt:160,range:900,tilt:70,heading:200,dur:1.7,hold:3.4,day:1,kick:'2. GÜN · ÖĞLEDEN SONRA',title:'Tokyo Kulesi',sub:'Minato’nun simgesi, 333 metre.',mode:['bus','Şehir turu']},
- {lat:35.3606,lng:138.7274,alt:2600,range:16000,tilt:72,heading:250,dur:1.7,hold:3.4,day:2,st:'Fuji',kick:'3. GÜN · GÜN BOYU',title:'Fuji Dağı',sub:'3.776 metre. Oshino Hakkai kaynakları ve Hakone.',mode:['bus','Otobüsle · Tokyo → Fuji']},
- {lat:35.205,lng:139.025,alt:720,range:4200,tilt:68,heading:330,dur:1.7,hold:3.4,day:2,kick:'3. GÜN · ÖĞLEDEN SONRA',title:'Ashi Gölü',sub:'Hakone’de tekne turu, karşıda Fuji.',mode:['bus','Hakone']},
- {lat:35.7148,lng:139.7967,alt:30,range:620,tilt:66,heading:320,dur:1.7,hold:3.4,day:3,kick:'4. GÜN · SABAH',title:'Senso-ji',sub:'Asakusa: Tokyo’nun en eski tapınağı ve Nakamise çarşısı.',mode:['walk','Asakusa']},
- {lat:35.0,lng:137.0,alt:0,range:26000,tilt:62,heading:250,dur:1.7,hold:0,mode:['train','Shinkansen · ~2 sa 15 dk'],day:4},
- {lat:34.9949,lng:135.785,alt:60,range:620,tilt:70,heading:110,dur:1.7,hold:3.4,day:4,st:'Kyoto',kick:'5. GÜN · ÖĞLEDEN SONRA',title:'Kiyomizu-dera',sub:'UNESCO Dünya Mirası, nisan başı sakura mevsimi.',mode:['walk','Kyoto turu']},
- {lat:34.9671,lng:135.7727,alt:60,range:700,tilt:68,heading:60,dur:1.7,hold:3.4,day:4,kick:'5. GÜN · AKŞAMÜSTÜ',title:'Fushimi Inari',sub:'Binlerce turuncu torii kapısı.',mode:['walk','Kyoto turu']},
- {lat:34.689,lng:135.8398,alt:40,range:700,tilt:66,heading:20,dur:1.7,hold:3.4,day:5,st:'Nara',kick:'6. GÜN · SABAH',title:'Nara · Todaiji',sub:'Dev Buda salonu ve serbest dolaşan geyikler.',mode:['bus','Otobüsle · Kyoto → Nara']},
- {lat:34.6873,lng:135.5262,alt:40,range:900,tilt:66,heading:300,dur:1.7,hold:3.4,day:6,st:'Osaka',kick:'7. GÜN · SABAH',title:'Osaka Kalesi',sub:'Hendekler ve surlarla çevrili tarihi kale.',mode:['bus','Otobüsle · Nara → Osaka']},
- {lat:34.6687,lng:135.5013,alt:20,range:520,tilt:70,heading:150,dur:1.7,hold:3.4,day:6,kick:'7. GÜN · AKŞAM',title:'Dotonbori',sub:'Neon ışıklar, sokak lezzetleri ve kanal kıyısı.',mode:['walk','Osaka']},
- {lat:34.432,lng:135.2304,alt:0,range:9000,tilt:55,heading:250,dur:1.7,hold:0.6,day:7,kick:'8. GÜN · 22:50',title:'Kansai',sub:'TK87 ile İstanbul’a dönüş.',mode:['plane','THY TK87 · Osaka → İstanbul']},
- {lat:42,lng:80,alt:0,range:6000000,tilt:5,heading:290,dur:1.7,hold:0,flight:1},
- {lat:41.262,lng:28.742,alt:0,range:30000,tilt:50,heading:300,dur:1.7,hold:0.6,day:7,st:'İstanbul',kick:'8. GÜN · 05:40',title:'Hoş geldin',sub:'8 gün, 5 şehir, bir ömürlük anı.',mode:['plane','İstanbul']}
+const ICON={plane:PLANE,bus:BUS,train:TRAIN,walk:WALK};
+const S=[
+ {lat:41.262,lng:28.742,alt:0,range:3200,tilt:55,heading:110,fly:0,hold:2,day:0,st:'İstanbul',kick:'1. GÜN · 15:50',title:'İstanbul',sub:'TK50 ile Tokyo Narita’ya kalkış.',mode:['plane','İstanbul Havalimanı']},
+ {lat:35.6595,lng:139.7005,alt:40,range:900,tilt:62,fly:6,hold:3.2,day:1,st:'Tokyo',kick:'2. GÜN · SABAH',title:'Shibuya',sub:'Dünyanın en kalabalık kavşağı ve Hachiko heykeli.',mode:['plane','THY TK50 · 11 sa 5 dk uçuş']},
+ {lat:35.6586,lng:139.7454,alt:150,range:1100,tilt:62,fly:2.6,hold:3.2,day:1,kick:'2. GÜN · ÖĞLEDEN SONRA',title:'Tokyo Kulesi',sub:'Minato’nun simgesi, 333 metre.',mode:['bus','Şehir turu']},
+ {lat:35.3606,lng:138.7274,alt:2400,range:18000,tilt:65,fly:3.8,hold:3.6,day:2,st:'Fuji',kick:'3. GÜN · GÜN BOYU',title:'Fuji Dağı',sub:'3.776 metre. Oshino Hakkai kaynakları ve Hakone.',mode:['bus','Otobüsle · Tokyo → Fuji']},
+ {lat:35.205,lng:139.025,alt:720,range:5000,tilt:60,fly:2.6,hold:3.2,day:2,kick:'3. GÜN · ÖĞLEDEN SONRA',title:'Ashi Gölü',sub:'Hakone’de tekne turu, karşıda Fuji.',mode:['bus','Hakone']},
+ {lat:35.7148,lng:139.7967,alt:30,range:900,tilt:62,fly:3.2,hold:3.2,day:3,kick:'4. GÜN · SABAH',title:'Senso-ji',sub:'Asakusa: Tokyo’nun en eski tapınağı ve Nakamise çarşısı.',mode:['bus','Tokyo’ya dönüş']},
+ {lat:34.9949,lng:135.785,alt:60,range:900,tilt:62,fly:4.5,hold:3.2,day:4,st:'Kyoto',kick:'5. GÜN · ÖĞLEDEN SONRA',title:'Kiyomizu-dera',sub:'UNESCO Dünya Mirası, nisan başı sakura mevsimi.',mode:['train','Shinkansen · ~2 sa 15 dk']},
+ {lat:34.9671,lng:135.7727,alt:60,range:950,tilt:62,fly:2.6,hold:3.2,day:4,kick:'5. GÜN · AKŞAMÜSTÜ',title:'Fushimi Inari',sub:'Binlerce turuncu torii kapısı.',mode:['walk','Kyoto turu']},
+ {lat:34.689,lng:135.8398,alt:40,range:950,tilt:62,fly:3,hold:3.2,day:5,st:'Nara',kick:'6. GÜN · SABAH',title:'Nara · Todaiji',sub:'Dev Buda salonu ve serbest dolaşan geyikler.',mode:['bus','Otobüsle · Kyoto → Nara']},
+ {lat:34.6873,lng:135.5262,alt:40,range:1100,tilt:62,fly:3,hold:3.2,day:6,st:'Osaka',kick:'7. GÜN · SABAH',title:'Osaka Kalesi',sub:'Hendekler ve surlarla çevrili tarihi kale.',mode:['bus','Otobüsle · Nara → Osaka']},
+ {lat:34.6687,lng:135.5013,alt:20,range:800,tilt:62,fly:2.6,hold:3.2,day:6,kick:'7. GÜN · AKŞAM',title:'Dotonbori',sub:'Neon ışıklar, sokak lezzetleri ve kanal kıyısı.',mode:['walk','Osaka']},
+ {lat:41.262,lng:28.742,alt:0,range:9000,tilt:50,fly:6,hold:2,day:7,st:'İstanbul',kick:'8. GÜN · 05:40',title:'Hoş geldin',sub:'8 gün, 5 şehir, bir ömürlük anı.',mode:['plane','THY TK87 · Osaka → İstanbul']}
 ];
 const DAYS=['1. GÜN · 1 Nisan','2. GÜN · 2 Nisan','3. GÜN · 3 Nisan','4. GÜN · 4 Nisan','5. GÜN · 5 Nisan','6. GÜN · 6 Nisan','7. GÜN · 7 Nisan','8. GÜN · 8 Nisan'];
-const ICON={plane:PLANE,bus:BUS,train:TRAIN,walk:WALK};
+const R=Math.PI/180;
+function bearing(a,b){const f1=a.lat*R,f2=b.lat*R,dl=(b.lng-a.lng)*R;return(Math.atan2(Math.sin(dl)*Math.cos(f2),Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl))/R+360)%360;}
+// kamera yönü: gidiş yönü (aynı şehirde kısa geçişlerde de akıcı kalsın diye bir önceki yöne yakın tut)
+for(let i=1;i<S.length;i++){if(S[i].heading==null)S[i].heading=Math.round(bearing(S[i-1],S[i]));}
+const ORBIT=14; // durakta yavaş kayma (derece)
+// toplam süre (ilerleme çubuğu için)
+let acc=0;S.forEach(k=>{k.a=acc+k.fly;acc=k.a+k.hold;k.b=acc;});const TOTAL=acc;
 
-// zaman çizelgesi
-let T=0; K.forEach(k=>{k.t0=T+k.dur; k.t1=k.t0+k.hold; T=k.t1;}); const END=T;
-
-// ---------- yardımcılar ----------
-const R=Math.PI/180, cl=v=>Math.max(0,Math.min(1,v)), ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
-function slerp(a,b,u){ // büyük daire üzerinde ara nokta
-  const f1=a.lat*R,l1=a.lng*R,f2=b.lat*R,l2=b.lng*R;
-  const d=2*Math.asin(Math.sqrt(Math.sin((f2-f1)/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin((l2-l1)/2)**2));
-  if(d<1e-9)return{lat:a.lat,lng:a.lng};
-  const A=Math.sin((1-u)*d)/Math.sin(d),B=Math.sin(u*d)/Math.sin(d);
-  const x=A*Math.cos(f1)*Math.cos(l1)+B*Math.cos(f2)*Math.cos(l2),y=A*Math.cos(f1)*Math.sin(l1)+B*Math.cos(f2)*Math.sin(l2),z=A*Math.sin(f1)+B*Math.sin(f2);
-  return{lat:Math.atan2(z,Math.hypot(x,y))/R,lng:Math.atan2(y,x)/R};
-}
-function dist(a,b){const f1=a.lat*R,f2=b.lat*R;return 12742*Math.asin(Math.sqrt(Math.sin((f2-f1)/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin((b.lng-a.lng)*R/2)**2));}
-const lerpAng=(a,b,u)=>{let d=((b-a+540)%360)-180;return a+d*u;};
-
-function camAt(t){
-  let i=0; while(i<K.length-1&&t>K[i].t1)i++;
-  const k=K[i];
-  if(i===0||t>=k.t0){ // varış noktasında yavaşça dönerek bekle
-    const h=cl((t-k.t0)/Math.max(.01,k.hold));
-    const sh=k.hold>1?Math.sin(h*Math.PI/2):0;
-    return{center:{lat:k.lat,lng:k.lng,altitude:k.alt},range:k.range*(1+0.45*sh),tilt:k.tilt-6*sh,heading:k.heading+(k.hold?h*(k.hold>1?75:24):0),i,arrived:true};
-  }
-  // ara noktalar (hold 0) tek bir kesintisiz hareket: başta bir kez hızlan, sonda bir kez yavaşla
-  let A=i-1; while(A>0&&K[A].hold===0)A--;
-  let Bn=i; while(Bn<K.length-1&&K[Bn].hold===0)Bn++;
-  const T0=K[A].t1,T1=K[Bn].t0,U=ease(cl((t-T0)/Math.max(.01,T1-T0)));
-  // parçaları mesafeye göre böl ki hız sabit kalsın
-  const W=jj=>Math.max(1,dist(K[jj-1],K[jj]));
-  let tot=0; for(let j=A+1;j<=Bn;j++)tot+=W(j);
-  let acc=U*tot,j=A+1; while(j<Bn&&acc>W(j)){acc-=W(j);j++;}
-  const p=K[j-1],k2=K[j],u=cl(acc/W(j)),single=(Bn-A===1);
-  const c=slerp(p,k2,u);
-  const lift=single?Math.sin(Math.PI*u)*Math.min(2.2,dist(p,k2)/400):0;
-  const pr=p.hold>1?p.range*1.45:p.range, pt=p.hold>1?p.tilt-6:p.tilt;
-  const range=Math.exp(Math.log(pr)*(1-u)+Math.log(k2.range)*u)*Math.exp(lift);
-  const dip=single?Math.sin(Math.PI*u)*12:0;
-  return{center:{lat:c.lat,lng:c.lng,altitude:p.alt*(1-u)+k2.alt*u},range,tilt:pt*(1-u)+k2.tilt*u-dip,heading:lerpAng(p.heading+(p.hold?(p.hold>1?75:24):0),k2.heading,u),i:j,arrived:false,from:K[A],to:K[Bn],u:U};
-}
-
-// ---------- arayüz ----------
+// ================= ARAYÜZ =================
 const $=id=>document.getElementById(id);
-const STOPS=K.map((k,i)=>k.st?{name:k.st,t:i===0?0:k.t0-k.dur*.6}:null).filter(Boolean);
-$('stations').innerHTML=STOPS.map((s,j)=>`<button class="st" data-t="${s.t}" style="left:${(j/(STOPS.length-1)*100).toFixed(2)}%"><i></i><span>${s.name}</span></button>`).join('');
-$('stations').addEventListener('click',e=>{const b=e.target.closest('.st');if(b){t=+b.dataset.t;if(!playing)play();}});
-let shownCap=-1,shownMode='';
-function hud(c){
-  const k=K[c.i];
-  if(c.arrived&&k.title&&shownCap!==c.i){
-    shownCap=c.i;
-    $('cap').innerHTML=`<div class="kick">${k.kick}</div><div class="title">${[...k.title].map((ch,j)=>`<span style="animation-delay:${(j*.035).toFixed(3)}s">${ch===' '?'&nbsp;':ch}</span>`).join('')}</div><div class="sub">${k.sub}</div>`;
-  } else if(!c.arrived&&shownCap!==-1){shownCap=-1;$('cap').innerHTML='';}
-  const m=(c.arrived?k.mode:(c.to.mode||c.from.mode))||['walk',''];
-  if(m.join()!==shownMode){shownMode=m.join();$('modeIcon').setAttribute('d',ICON[m[0]]);$('modeTxt').textContent=m[1];$('mode').style.display=m[1]?'flex':'none';}
-  // hız göstergesi: gerçek aracın hızı (hissettirmek için)
-  const v=c.arrived?(m[0]==='walk'?4:0):(m[0]==='plane'?880:m[0]==='train'?285:m[0]==='bus'?75:4);
-  $('spd').textContent=v;
-  const d=k.day!=null?k.day:(c.from&&c.from.day)||0; $('day').textContent=DAYS[d];
-  $('fill').style.width=(t/END*100).toFixed(2)+'%';
-  document.querySelectorAll('.st').forEach((b,j)=>{const on=t>=STOPS[j].t,nx=STOPS[j+1]?STOPS[j+1].t:1e9;b.classList.toggle('on',on);b.classList.toggle('now',on&&t<nx);});
+const STOPS=S.map((k,i)=>k.st?{name:k.st,i}:null).filter(Boolean);
+$('stations').innerHTML=STOPS.map((s,j)=>`<button class="st" data-i="${s.i}" style="left:${(j/(STOPS.length-1)*100).toFixed(2)}%"><i></i><span>${s.name}</span></button>`).join('');
+$('stations').addEventListener('click',e=>{const b=e.target.closest('.st');if(b&&map)run(+b.dataset.i,true);});
+function caption(k){
+  if(!k){$('cap').innerHTML='';return;}
+  $('cap').innerHTML=`<div class="kick">${k.kick}</div><div class="title">${[...k.title].map((ch,j)=>`<span style="animation-delay:${(j*.035).toFixed(3)}s">${ch===' '?'&nbsp;':ch}</span>`).join('')}</div><div class="sub">${k.sub}</div>`;
 }
+function modeChip(m){if(!m){$('mode').style.display='none';return;}$('modeIcon').setAttribute('d',ICON[m[0]]);$('modeTxt').textContent=m[1];$('mode').style.display='flex';
+  $('spd').textContent=m[0]==='plane'?880:m[0]==='train'?285:m[0]==='bus'?75:4;}
+let prog=0;
+function progress(i,frac){prog=Math.min(1,((i>0?S[i-1].b:0)+frac*(S[i].b-(i>0?S[i-1].b:0)))/TOTAL);$('fill').style.width=(prog*100).toFixed(2)+'%';
+  document.querySelectorAll('.st').forEach((b,j)=>{const si=STOPS[j].i,nx=STOPS[j+1]?STOPS[j+1].i:1e9;b.classList.toggle('on',i>=si);b.classList.toggle('now',i>=si&&i<nx);});
+  $('day').textContent=DAYS[S[i].day];}
 
-// ---------- Google 3D harita ----------
-let map=null,t=0,playing=false,speed=1,last=0,steady=false,waitK=-1,waitStart=0;
-function loadGoogle(key){
-  return new Promise((res,rej)=>{
-    window.__gmInit=res;
-    const s=document.createElement('script');
-    s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&v=beta&libraries=maps3d&callback=__gmInit&language=tr';
-    s.async=true; s.onerror=()=>rej(new Error('Google Maps yüklenemedi'));
-    document.head.appendChild(s);
-  });
-}
+// ================= GOOGLE 3D =================
+let map=null,steady=false,token=0,playing=false,speed=1,cur=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function loadGoogle(key){return new Promise((res,rej)=>{window.__gmInit=res;const s=document.createElement('script');
+  s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&v=beta&libraries=maps3d&callback=__gmInit&language=tr';
+  s.async=true;s.onerror=()=>rej(new Error('Google Maps yüklenemedi'));document.head.appendChild(s);});}
+const cam=(k,dh=0)=>({center:{lat:k.lat,lng:k.lng,altitude:k.alt},range:k.range,tilt:k.tilt,heading:((k.heading+dh)%360+360)%360});
 async function build(){
   const {Map3DElement,Polyline3DElement,Marker3DElement}=await google.maps.importLibrary('maps3d');
-  const c=camAt(0);
-  map=new Map3DElement({center:c.center,range:c.range,tilt:c.tilt,heading:c.heading,mode:'SATELLITE'});
+  map=new Map3DElement({...cam(S[0]),mode:'SATELLITE'});
   try{map.defaultUIHidden=true;}catch(e){} try{map.defaultUIDisabled=true;}catch(e){}
   $('stage').appendChild(map);
   map.addEventListener('gmp-steadychange',e=>{steady=!!e.isSteady;});
-  // rota çizgisi: yer turları yere yapışık, uçuşlar 11 km irtifada
-  const ground=K.filter(k=>!k.flight&&!(k.mode&&k.mode[0]==='plane')).map(k=>({lat:k.lat,lng:k.lng}));
-  const line=new Polyline3DElement({altitudeMode:'CLAMP_TO_GROUND',strokeColor:'#0878df',outerColor:'#ffffff',strokeWidth:8,outerWidth:.4,drawsOccludedSegments:true});
-  line.coordinates=ground; map.append(line);
-  const arc=(a,b)=>{const pts=[];for(let j=0;j<=64;j++){const p=slerp(a,b,j/64);pts.push({lat:p.lat,lng:p.lng,altitude:11000+Math.sin(Math.PI*j/64)*180000});}return pts;};
-  [[K[0],K[4]],[K[15],K[17]]].forEach(([a,b])=>{const f=new Polyline3DElement({altitudeMode:'ABSOLUTE',strokeColor:'#4fc3ff',strokeWidth:5,drawsOccludedSegments:true});f.coordinates=arc(a,b);map.append(f);});
-  K.filter(k=>k.title&&k.hold>1).forEach(k=>{const m=new Marker3DElement({position:{lat:k.lat,lng:k.lng,altitude:120},altitudeMode:'RELATIVE_TO_GROUND',extruded:true,label:k.title});map.append(m);});
+  const ground=S.slice(1,-1).map(k=>({lat:k.lat,lng:k.lng}));
+  const line=new Polyline3DElement({altitudeMode:'CLAMP_TO_GROUND',strokeColor:'#0878df',outerColor:'#ffffff',strokeWidth:7,outerWidth:.4,drawsOccludedSegments:true});
+  line.coordinates=ground;map.append(line);
+  S.slice(1,-1).forEach(k=>{try{map.append(new Marker3DElement({position:{lat:k.lat,lng:k.lng,altitude:80},altitudeMode:'RELATIVE_TO_GROUND',extruded:true,label:k.title}));}catch(e){}});
 }
-function apply(c){map.center=c.center;map.range=c.range;map.tilt=c.tilt;map.heading=((c.heading%360)+360)%360;}
-function loop(ts){
-  if(!playing)return;
-  const dt=last?Math.min(.1,(ts-last)/1000):0; last=ts;
-  // bir durağa varınca: binalar netleşene kadar (en çok 2 sn) saati beklet
-  let nt=Math.min(END,t+dt*speed);
-  const ki=K.findIndex(k=>k.hold>1&&t<k.t0&&nt>=k.t0);
-  if(ki>=0&&waitK!==ki){waitK=ki;waitStart=ts;steady=false;nt=K[ki].t0;}
-  if(waitK>=0&&Math.abs(t-K[waitK].t0)<1e-6&&!steady&&ts-waitStart<2000){nt=t;}
-  t=nt;
-  const c=camAt(t); apply(c); hud(c);
-  if(t>=END){playing=false;$('toggle').textContent='▶';$('end').style.display='flex';return;}
-  requestAnimationFrame(loop);
+function setCam(c){map.center=c.center;map.range=c.range;map.tilt=c.tilt;map.heading=c.heading;}
+function flyTo(k,ms){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;map.removeEventListener('gmp-animationend',fin);res();}};
+  map.addEventListener('gmp-animationend',fin);map.flyCameraTo({endCamera:cam(k),durationMillis:ms});setTimeout(fin,ms+800);});}
+async function waitSteady(max){steady=false;const s0=performance.now();await sleep(150);while(!steady&&performance.now()-s0<max)await sleep(100);}
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+async function look(k,ms,my){ // durakta çok yavaş kay
+  const s0=performance.now();
+  while(true){if(my!==token)return;const u=Math.min(1,(performance.now()-s0)/ms);setCam(cam(k,ORBIT*ease(u)));progress(cur,0.5+0.5*u);if(u>=1)break;await new Promise(r=>requestAnimationFrame(r));}
 }
-function play(){if(t>=END){t=0;waitK=-1;}$('end').style.display='none';playing=true;last=0;$('toggle').textContent='❚❚';requestAnimationFrame(loop);}
-function pause(){playing=false;$('toggle').textContent='▶';}
-$('toggle').onclick=()=>playing?pause():play();
-$('speed').onclick=()=>{speed=speed===1?2:1;$('speed').textContent='Hız '+speed+'×';};
-$('again').onclick=()=>{t=0;waitK=-1;play();};
+async function run(from,jump){
+  const my=++token;playing=true;$('toggle').textContent='❚❚';$('end').style.display='none';
+  for(let i=from;i<S.length;i++){
+    cur=i;const k=S[i];
+    if(i>from||jump){ // yolculuk
+      caption(null);modeChip(k.mode);progress(i,0);
+      if(jump&&i===from){try{map.stopCameraAnimation&&map.stopCameraAnimation();}catch(e){}}
+      await flyTo(k,(jump&&i===from?2.5:k.fly)*1000/speed);
+      if(my!==token)return;
+    }
+    progress(i,0.5);
+    await waitSteady(2500);if(my!==token)return;
+    caption(k);
+    await look(k,k.hold*1000/speed,my);if(my!==token)return;
+    S[i].heading=(k.heading+ORBIT)%360; // sonraki yolculuk bu açıdan başlasın, sıçrama olmasın
+  }
+  playing=false;$('toggle').textContent='▶';$('end').style.display='flex';
+}
+function pause(){token++;playing=false;$('toggle').textContent='▶';try{map.stopCameraAnimation&&map.stopCameraAnimation();}catch(e){}}
+$('toggle').onclick=()=>{if(!map)return;if(playing)pause();else run(cur>=S.length-1?0:cur,true);};
+$('speed').onclick=()=>{speed=speed===1?1.6:1;$('speed').textContent=speed===1?'Hız 1×':'Hız 1,6×';};
+$('again').onclick=()=>{S.forEach((k,i)=>{if(i>0)k.heading=null;});for(let i=1;i<S.length;i++)S[i].heading=Math.round(bearing(S[i-1],S[i]));S[0].heading=110;setCam(cam(S[0]));run(0,false);};
 
-// anahtar: sayfa adresinde ?key= ile ya da bu cihazda kayıtlı
 function getKey(){const q=new URLSearchParams(location.search).get('key');if(q)return q;try{return localStorage.getItem('gm3dKey')||'';}catch(e){return'';}}
 $('keySave').onclick=()=>{const v=$('keyIn').value.trim();if(!v)return;try{localStorage.setItem('gm3dKey',v);}catch(e){}$('keybox').style.display='none';start();};
 async function start(){
@@ -242,17 +199,10 @@ async function start(){
   if(!key){$('keybox').style.display='flex';$('note').textContent='İlk açılışta Google Maps anahtarı bir kez girilir; sitede gömülü gelir.';return;}
   $('go').disabled=true;$('go').textContent='3D şehirler yükleniyor…';
   try{await loadGoogle(key);await build();}catch(e){$('note').textContent='Harita açılamadı: '+e.message;$('go').disabled=false;$('go').textContent='✈ Tekrar dene';return;}
-  // ön yükleme: ilk durakları arkada bir kez gez, önbelleğe alınsın
-  const pre=K.filter(k=>k.hold>1).slice(0,4);
-  for(let j=0;j<pre.length;j++){
-    $('go').textContent='Rota hazırlanıyor '+(j+1)+'/'+pre.length;
-    const k=pre[j]; apply({center:{lat:k.lat,lng:k.lng,altitude:k.alt},range:k.range,tilt:k.tilt,heading:k.heading});
-    steady=false; const s0=performance.now();
-    await new Promise(r=>{const f=()=>{if(steady||performance.now()-s0>2500)r();else setTimeout(f,100);};setTimeout(f,300);});
-  }
-  apply(camAt(0)); steady=false;
-  await new Promise(r=>setTimeout(r,900));
-  $('intro').style.display='none';play();
+  // ön yükleme: ilk duraklar arkada bir kez yüklensin
+  const pre=[1,2,3,0];
+  for(let j=0;j<pre.length;j++){$('go').textContent='Rota hazırlanıyor '+(j+1)+'/'+pre.length;setCam(cam(S[pre[j]]));await waitSteady(2500);}
+  $('intro').style.display='none';modeChip(S[0].mode);progress(0,0);run(0,false);
 }
 $('go').onclick=start;
 </script>
