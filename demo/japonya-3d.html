@@ -149,13 +149,21 @@ function camAt(t){
     const sh=k.hold>1?Math.sin(h*Math.PI/2):0;
     return{center:{lat:k.lat,lng:k.lng,altitude:k.alt},range:k.range*(1+0.45*sh),tilt:k.tilt-6*sh,heading:k.heading+(k.hold?h*(k.hold>1?75:24):0),i,arrived:true};
   }
-  const p=K[i-1],u=ease(cl((t-p.t1)/k.dur));
-  const c=slerp(p,k,u);
-  // uzak mesafede yükselip alçalan "kavis": log ölçekte menzil + yolun ortasında ek yükseklik
-  const lift=Math.sin(Math.PI*u)*Math.min(2.2,dist(p,k)/400);
+  // ara noktalar (hold 0) tek bir kesintisiz hareket: başta bir kez hızlan, sonda bir kez yavaşla
+  let A=i-1; while(A>0&&K[A].hold===0)A--;
+  let Bn=i; while(Bn<K.length-1&&K[Bn].hold===0)Bn++;
+  const T0=K[A].t1,T1=K[Bn].t0,U=ease(cl((t-T0)/Math.max(.01,T1-T0)));
+  // parçaları mesafeye göre böl ki hız sabit kalsın
+  const W=jj=>Math.max(1,dist(K[jj-1],K[jj]));
+  let tot=0; for(let j=A+1;j<=Bn;j++)tot+=W(j);
+  let acc=U*tot,j=A+1; while(j<Bn&&acc>W(j)){acc-=W(j);j++;}
+  const p=K[j-1],k2=K[j],u=cl(acc/W(j)),single=(Bn-A===1);
+  const c=slerp(p,k2,u);
+  const lift=single?Math.sin(Math.PI*u)*Math.min(2.2,dist(p,k2)/400):0;
   const pr=p.hold>1?p.range*1.45:p.range, pt=p.hold>1?p.tilt-6:p.tilt;
-  const range=Math.exp(Math.log(pr)*(1-u)+Math.log(k.range)*u)*Math.exp(lift);
-  return{center:{lat:c.lat,lng:c.lng,altitude:p.alt*(1-u)+k.alt*u},range,tilt:pt*(1-u)+k.tilt*u-Math.sin(Math.PI*u)*12,heading:lerpAng(p.heading+(p.hold?(p.hold>1?75:24):0),k.heading,u),i,arrived:false,from:p,to:k,u};
+  const range=Math.exp(Math.log(pr)*(1-u)+Math.log(k2.range)*u)*Math.exp(lift);
+  const dip=single?Math.sin(Math.PI*u)*12:0;
+  return{center:{lat:c.lat,lng:c.lng,altitude:p.alt*(1-u)+k2.alt*u},range,tilt:pt*(1-u)+k2.tilt*u-dip,heading:lerpAng(p.heading+(p.hold?(p.hold>1?75:24):0),k2.heading,u),i:j,arrived:false,from:K[A],to:K[Bn],u:U};
 }
 
 // ---------- arayüz ----------
