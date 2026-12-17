@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japonya turunu 3D yaşa · Gezimod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Inter:wght@400;600;700;800&display=swap">
+<style>
+  :root{--blue:#0878df;--sky:#009fdf;--navy:#063b70;--ink:#173557}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#06192f;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:0}
+  #stage gmp-map-3d,#stage>div{width:100%;height:100%}
+  .hud{position:fixed;pointer-events:none;z-index:5}
+  .logo{left:28px;top:24px;background:#fff;border-radius:14px;padding:8px 16px;font:900 26px 'Exo 2',sans-serif;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .logo b{color:#4aa8ea}.logo i{font-style:normal;color:var(--navy)}
+  .chips{right:28px;top:28px;display:flex;gap:8px}
+  .chip{padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--navy);font-weight:700;font-size:14px}
+  .chip.blue{background:var(--blue);color:#fff}
+  .cap{left:48px;bottom:118px;max-width:720px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+  .kick{display:flex;align-items:center;gap:12px;font-weight:800;font-size:14px;letter-spacing:.2em}
+  .kick:before{content:"";width:46px;height:4px;border-radius:4px;background:var(--sky)}
+  .title{font:900 clamp(48px,8vw,108px)/.95 'Exo 2',sans-serif;letter-spacing:-.02em;margin:10px 0 8px}
+  .title span{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);animation:l .55s cubic-bezier(.2,.9,.2,1) forwards}
+  @keyframes l{to{opacity:1;transform:none}}
+  .sub{font-size:19px;line-height:1.45;color:#e6f1fb;max-width:620px}
+  .mode{left:48px;top:96px;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;background:rgba(6,25,47,.72);color:#fff;font-weight:700;font-size:15px;backdrop-filter:blur(6px)}
+  .mode svg{width:22px;height:22px;fill:#4fc3ff}
+  .speedo{right:28px;bottom:118px;text-align:right;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  .speedo .n{font:800 34px 'Exo 2',sans-serif}
+  .speedo .u{font-size:13px;opacity:.8;letter-spacing:.14em}
+  .vign{inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(4,20,40,.55) 100%),linear-gradient(180deg,rgba(4,20,40,.35),transparent 18%,transparent 62%,rgba(4,20,40,.7))}
+  .bar{position:fixed;left:0;right:0;bottom:0;height:86px;z-index:6;background:#fff;display:flex;align-items:center;gap:18px;padding:0 24px;border-top:1px solid #d4e6f2}
+  .bar button,.bar a{font:700 14px Inter,sans-serif;cursor:pointer}
+  .play{width:50px;height:50px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:18px!important;flex:none}
+  .rib{flex:1;position:relative;height:46px;margin:0 34px}
+  .rib .track,.rib .fill{position:absolute;left:0;top:11px;height:4px;border-radius:4px;background:#e3eff9;right:0}
+  .rib .fill{right:auto;background:linear-gradient(90deg,var(--sky),var(--blue))}
+  .st{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px}
+  .st i{width:15px;height:15px;margin-top:5px;border-radius:50%;background:#d4e6f2;border:3px solid #fff;box-shadow:0 0 0 1px #cfe2f4}
+  .st span{font-size:12px;color:#8aa1b8;white-space:nowrap}
+  .st.on i{background:var(--blue)} .st.on span{color:#46627a} .st.now span{color:var(--navy);font-weight:800}
+  .ghost{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #cfe2f4;background:#fff;color:var(--blue)}
+  .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none}
+  .intro{position:fixed;inset:0;z-index:10;display:flex;align-items:center;padding:0 7vw;background:radial-gradient(120% 90% at 75% 50%,rgba(18,53,93,.85),rgba(6,25,47,.96));color:#fff}
+  .intro h1{font:900 clamp(48px,6.4vw,84px)/.98 'Exo 2',sans-serif;margin:14px 0 16px}
+  .intro h1 em{font-style:normal;color:#4fc3ff}
+  .intro p{max-width:560px;font-size:18px;line-height:1.55;color:#c7dcef;margin:0 0 26px}
+  .go{display:inline-flex;align-items:center;gap:12px;min-height:62px;padding:0 32px;border-radius:999px;border:0;background:#fff;color:var(--navy);font:800 19px Inter,sans-serif;cursor:pointer}
+  .keybox{margin-top:22px;display:none;gap:8px;max-width:560px}
+  .keybox input{flex:1;min-height:44px;border-radius:10px;border:1px solid #2b5785;background:#0b2a4b;color:#fff;padding:0 12px;font:14px Inter,sans-serif}
+  .keybox button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+  .note{font-size:12px;color:#8fb3d6;margin-top:10px}
+  .end{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(4,20,40,.5)}
+  .card{width:min(620px,90vw);background:#fff;border-radius:26px;padding:34px 36px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .card h2{font:900 44px/1 'Exo 2',sans-serif;color:var(--navy);margin:10px 0 12px}
+  .card p{color:#46627a;line-height:1.55;margin:0 0 18px}
+  .card .row{display:flex;gap:10px;flex-wrap:wrap}
+  .card a,.card button{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;font:800 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+  .card .p{background:var(--blue);color:#fff;border:0}.card .s{border:1px solid #cfe2f4;color:var(--navy);background:#fff}
+  @media (prefers-reduced-motion:reduce){.title span{animation:none;opacity:1;transform:none}}
+  @media (max-width:760px){.cap{left:20px;bottom:104px}.speedo,.chips .blue{display:none}.rib{margin:0 14px}.st span{display:none}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="hud vign"></div>
+<div class="hud logo"><b>gezi</b><i>mod</i></div>
+<div class="hud chips"><span class="chip" id="day">1. GÜN · 1 Nisan</span><span class="chip blue">Ekstra turlar dahil</span></div>
+<div class="hud mode" id="mode"><svg viewBox="0 0 24 24"><path id="modeIcon" d=""/></svg><span id="modeTxt"></span></div>
+<div class="hud cap" id="cap"></div>
+<div class="hud speedo"><div class="n" id="spd">0</div><div class="u" id="spdU">KM/S</div></div>
+
+<div class="bar">
+  <button class="play" id="toggle" aria-label="Oynat">▶</button>
+  <div class="rib"><div class="track"></div><div class="fill" id="fill" style="width:0"></div><div id="stations"></div></div>
+  <button class="ghost" id="speed">Hız 1×</button>
+  <a class="cta" href="#">Tarih seç</a>
+</div>
+
+<div class="end" id="end"><div class="card">
+  <div style="font-weight:800;font-size:12px;letter-spacing:.2em;color:#0878df">BİR DAKİKA BİTTİ · GERÇEĞİ 8 GÜN</div>
+  <h2>Şimdi gerçeğini yaşa.</h2>
+  <p>Tokyo, Fuji, Kyoto, Nara ve Osaka · THY · ekstra turlar dahil<br>Kişi başı 2.699 €'dan itibaren (tarihe göre değişir)</p>
+  <div class="row"><a class="p" href="#">Tarih seç ve yer ayır</a><a class="s" href="#">Eşine gönder</a><button class="s" id="again">Tekrar izle</button></div>
+</div></div>
+
+<div class="intro" id="intro"><div>
+  <div style="font-weight:800;font-size:13px;letter-spacing:.2em;color:#8fd0ff">GEZİMOD · 3D ROTA</div>
+  <h1>Japonya turunu<br><em>uçarak</em> yaşa.</h1>
+  <p>İstanbul'dan kalkıyoruz. Tokyo'nun sokaklarına iniyor, Fuji'nin üstünden geçiyor, Shinkansen hattı boyunca Kyoto'ya, oradan Osaka'ya uçuyoruz. Gerçek 3D şehirler, bir dakikada.</p>
+  <button class="go" id="go">✈ Kalkışa geç</button>
+  <div class="keybox" id="keybox"><input id="keyIn" placeholder="Google Maps API anahtarı" autocomplete="off"><button id="keySave">Kaydet</button></div>
+  <div class="note" id="note"></div>
+</div></div>
+
+<script>
+// ---------- ROTA: her durak bir kamera noktası ----------
+// mode: hangi araçla gelindiği · dur: oraya varış süresi (sn) · hold: orada dönerek bekleme (sn)
+const PLANE='M2 13.5l8-1.5 4-8h2l-1.5 8 5.5-1 1.5-2h1.5l-1 3.5 1 3.5H21.5L20 14l-5.5-1L16 21h-2l-4-8-8-1.5z';
+const BUS='M5 4h14a2 2 0 012 2v11h-2v2h-3v-2H8v2H5v-2H3V6a2 2 0 012-2zm1 3v5h12V7H6z';
+const TRAIN='M3 16C3 8 8 5 16 5h5v11H3zm9-8v4h7V8h-7zM2 18h20v2H2z';
+const WALK='M13 4a2 2 0 110 4 2 2 0 010-4zm-3 5l3-1 3 3 3 1-1 2-4-1-1 3 3 3v5h-2v-4l-3-3-2 7H7l3-11-2 1v3H6V9z';
+const K=[
+ {lat:41.262,lng:28.742,alt:0,range:2600,tilt:62,heading:300,dur:0,hold:1.6,day:0,st:'İstanbul',kick:'1. GÜN · 15:50',title:'İstanbul',sub:'TK50 ile Tokyo Narita’ya kalkış.',mode:['plane','THY TK50 · İstanbul → Tokyo']},
+ {lat:42.5,lng:40,alt:0,range:1600000,tilt:25,heading:75,dur:3.2,hold:0,mode:['plane','11 saat 5 dakika uçuş'],flight:1},
+ {lat:44,lng:100,alt:0,range:5200000,tilt:10,heading:90,dur:3.4,hold:0,flight:1},
+ {lat:35.9,lng:139.9,alt:0,range:1200000,tilt:30,heading:120,dur:3.4,hold:0,flight:1},
+ {lat:35.6595,lng:139.7005,alt:40,range:650,tilt:68,heading:35,dur:3.4,hold:3.4,day:1,st:'Tokyo',kick:'2. GÜN · SABAH',title:'Shibuya',sub:'Dünyanın en kalabalık kavşağı ve Hachiko heykeli.',mode:['walk','Şehir turu']},
+ {lat:35.6586,lng:139.7454,alt:160,range:900,tilt:70,heading:200,dur:2.2,hold:2.6,day:1,kick:'2. GÜN · ÖĞLEDEN SONRA',title:'Tokyo Kulesi',sub:'Minato’nun simgesi, 333 metre.',mode:['bus','Şehir turu']},
+ {lat:35.3606,lng:138.7274,alt:2600,range:16000,tilt:72,heading:250,dur:3.6,hold:3.4,day:2,st:'Fuji',kick:'3. GÜN · GÜN BOYU',title:'Fuji Dağı',sub:'3.776 metre. Oshino Hakkai kaynakları ve Hakone.',mode:['bus','Otobüsle · Tokyo → Fuji']},
+ {lat:35.205,lng:139.025,alt:720,range:4200,tilt:68,heading:330,dur:2.2,hold:2.2,day:2,kick:'3. GÜN · ÖĞLEDEN SONRA',title:'Ashi Gölü',sub:'Hakone’de tekne turu, karşıda Fuji.',mode:['bus','Hakone']},
+ {lat:35.7148,lng:139.7967,alt:30,range:620,tilt:66,heading:320,dur:2.2,hold:2.6,day:3,kick:'4. GÜN · SABAH',title:'Senso-ji',sub:'Asakusa: Tokyo’nun en eski tapınağı ve Nakamise çarşısı.',mode:['walk','Asakusa']},
+ {lat:35.0,lng:137.0,alt:0,range:26000,tilt:62,heading:250,dur:2.6,hold:0,mode:['train','Shinkansen · ~2 sa 15 dk'],day:4},
+ {lat:34.9949,lng:135.785,alt:60,range:620,tilt:70,heading:110,dur:2.6,hold:3.4,day:4,st:'Kyoto',kick:'5. GÜN · ÖĞLEDEN SONRA',title:'Kiyomizu-dera',sub:'UNESCO Dünya Mirası, nisan başı sakura mevsimi.',mode:['walk','Kyoto turu']},
+ {lat:34.9671,lng:135.7727,alt:60,range:700,tilt:68,heading:60,dur:2.0,hold:2.4,day:4,kick:'5. GÜN · AKŞAMÜSTÜ',title:'Fushimi Inari',sub:'Binlerce turuncu torii kapısı.',mode:['walk','Kyoto turu']},
+ {lat:34.689,lng:135.8398,alt:40,range:700,tilt:66,heading:20,dur:2.4,hold:2.4,day:5,st:'Nara',kick:'6. GÜN · SABAH',title:'Nara · Todaiji',sub:'Dev Buda salonu ve serbest dolaşan geyikler.',mode:['bus','Otobüsle · Kyoto → Nara']},
+ {lat:34.6873,lng:135.5262,alt:40,range:900,tilt:66,heading:300,dur:2.4,hold:2.2,day:6,st:'Osaka',kick:'7. GÜN · SABAH',title:'Osaka Kalesi',sub:'Hendekler ve surlarla çevrili tarihi kale.',mode:['bus','Otobüsle · Nara → Osaka']},
+ {lat:34.6687,lng:135.5013,alt:20,range:520,tilt:70,heading:150,dur:1.8,hold:2.6,day:6,kick:'7. GÜN · AKŞAM',title:'Dotonbori',sub:'Neon ışıklar, sokak lezzetleri ve kanal kıyısı.',mode:['walk','Osaka']},
+ {lat:34.432,lng:135.2304,alt:0,range:9000,tilt:55,heading:250,dur:2.2,hold:0.6,day:7,kick:'8. GÜN · 22:50',title:'Kansai',sub:'TK87 ile İstanbul’a dönüş.',mode:['plane','THY TK87 · Osaka → İstanbul']},
+ {lat:42,lng:80,alt:0,range:6000000,tilt:5,heading:290,dur:3.6,hold:0,flight:1},
+ {lat:41.262,lng:28.742,alt:0,range:30000,tilt:50,heading:300,dur:3.6,hold:0.6,day:7,st:'İstanbul',kick:'8. GÜN · 05:40',title:'Hoş geldin',sub:'8 gün, 5 şehir, bir ömürlük anı.',mode:['plane','İstanbul']}
+];
+const DAYS=['1. GÜN · 1 Nisan','2. GÜN · 2 Nisan','3. GÜN · 3 Nisan','4. GÜN · 4 Nisan','5. GÜN · 5 Nisan','6. GÜN · 6 Nisan','7. GÜN · 7 Nisan','8. GÜN · 8 Nisan'];
+const ICON={plane:PLANE,bus:BUS,train:TRAIN,walk:WALK};
+
+// zaman çizelgesi
+let T=0; K.forEach(k=>{k.t0=T+k.dur; k.t1=k.t0+k.hold; T=k.t1;}); const END=T;
+
+// ---------- yardımcılar ----------
+const R=Math.PI/180, cl=v=>Math.max(0,Math.min(1,v)), ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+function slerp(a,b,u){ // büyük daire üzerinde ara nokta
+  const f1=a.lat*R,l1=a.lng*R,f2=b.lat*R,l2=b.lng*R;
+  const d=2*Math.asin(Math.sqrt(Math.sin((f2-f1)/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin((l2-l1)/2)**2));
+  if(d<1e-9)return{lat:a.lat,lng:a.lng};
+  const A=Math.sin((1-u)*d)/Math.sin(d),B=Math.sin(u*d)/Math.sin(d);
+  const x=A*Math.cos(f1)*Math.cos(l1)+B*Math.cos(f2)*Math.cos(l2),y=A*Math.cos(f1)*Math.sin(l1)+B*Math.cos(f2)*Math.sin(l2),z=A*Math.sin(f1)+B*Math.sin(f2);
+  return{lat:Math.atan2(z,Math.hypot(x,y))/R,lng:Math.atan2(y,x)/R};
+}
+function dist(a,b){const f1=a.lat*R,f2=b.lat*R;return 12742*Math.asin(Math.sqrt(Math.sin((f2-f1)/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin((b.lng-a.lng)*R/2)**2));}
+const lerpAng=(a,b,u)=>{let d=((b-a+540)%360)-180;return a+d*u;};
+
+function camAt(t){
+  let i=0; while(i<K.length-1&&t>K[i].t1)i++;
+  const k=K[i];
+  if(i===0||t>=k.t0){ // varış noktasında yavaşça dönerek bekle
+    const h=cl((t-k.t0)/Math.max(.01,k.hold));
+    return{center:{lat:k.lat,lng:k.lng,altitude:k.alt},range:k.range,tilt:k.tilt,heading:k.heading+(k.hold?h*38:0),i,arrived:true};
+  }
+  const p=K[i-1],u=ease(cl((t-p.t1)/k.dur));
+  const c=slerp(p,k,u);
+  // uzak mesafede yükselip alçalan "kavis": log ölçekte menzil + yolun ortasında ek yükseklik
+  const lift=Math.sin(Math.PI*u)*Math.min(3.0,dist(p,k)/400);
+  const range=Math.exp(Math.log(p.range)*(1-u)+Math.log(k.range)*u)*Math.exp(lift);
+  return{center:{lat:c.lat,lng:c.lng,altitude:p.alt*(1-u)+k.alt*u},range,tilt:p.tilt*(1-u)+k.tilt*u-Math.sin(Math.PI*u)*12,heading:lerpAng(p.heading+(p.hold?38:0),k.heading,u),i,arrived:false,from:p,to:k,u};
+}
+
+// ---------- arayüz ----------
+const $=id=>document.getElementById(id);
+const STOPS=K.map((k,i)=>k.st?{name:k.st,t:i===0?0:k.t0-k.dur*.6}:null).filter(Boolean);
+$('stations').innerHTML=STOPS.map((s,j)=>`<button class="st" data-t="${s.t}" style="left:${(j/(STOPS.length-1)*100).toFixed(2)}%"><i></i><span>${s.name}</span></button>`).join('');
+$('stations').addEventListener('click',e=>{const b=e.target.closest('.st');if(b){t=+b.dataset.t;if(!playing)play();}});
+let shownCap=-1,shownMode='';
+function hud(c){
+  const k=K[c.i];
+  if(c.arrived&&k.title&&shownCap!==c.i){
+    shownCap=c.i;
+    $('cap').innerHTML=`<div class="kick">${k.kick}</div><div class="title">${[...k.title].map((ch,j)=>`<span style="animation-delay:${(j*.035).toFixed(3)}s">${ch===' '?'&nbsp;':ch}</span>`).join('')}</div><div class="sub">${k.sub}</div>`;
+  } else if(!c.arrived&&shownCap!==-1){shownCap=-1;$('cap').innerHTML='';}
+  const m=(c.arrived?k.mode:(c.to.mode||c.from.mode))||['walk',''];
+  if(m.join()!==shownMode){shownMode=m.join();$('modeIcon').setAttribute('d',ICON[m[0]]);$('modeTxt').textContent=m[1];$('mode').style.display=m[1]?'flex':'none';}
+  // hız göstergesi: gerçek aracın hızı (hissettirmek için)
+  const v=c.arrived?(m[0]==='walk'?4:0):(m[0]==='plane'?880:m[0]==='train'?285:m[0]==='bus'?75:4);
+  $('spd').textContent=v;
+  const d=k.day!=null?k.day:(c.from&&c.from.day)||0; $('day').textContent=DAYS[d];
+  $('fill').style.width=(t/END*100).toFixed(2)+'%';
+  document.querySelectorAll('.st').forEach((b,j)=>{const on=t>=STOPS[j].t,nx=STOPS[j+1]?STOPS[j+1].t:1e9;b.classList.toggle('on',on);b.classList.toggle('now',on&&t<nx);});
+}
+
+// ---------- Google 3D harita ----------
+let map=null,t=0,playing=false,speed=1,last=0;
+function loadGoogle(key){
+  return new Promise((res,rej)=>{
+    window.__gmInit=res;
+    const s=document.createElement('script');
+    s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&v=beta&libraries=maps3d&callback=__gmInit&language=tr';
+    s.async=true; s.onerror=()=>rej(new Error('Google Maps yüklenemedi'));
+    document.head.appendChild(s);
+  });
+}
+async function build(){
+  const {Map3DElement,Polyline3DElement,Marker3DElement}=await google.maps.importLibrary('maps3d');
+  const c=camAt(0);
+  map=new Map3DElement({center:c.center,range:c.range,tilt:c.tilt,heading:c.heading,mode:'SATELLITE'});
+  try{map.defaultUIHidden=true;}catch(e){} try{map.defaultUIDisabled=true;}catch(e){}
+  $('stage').appendChild(map);
+  // rota çizgisi: yer turları yere yapışık, uçuşlar 11 km irtifada
+  const ground=K.filter(k=>!k.flight&&!(k.mode&&k.mode[0]==='plane')).map(k=>({lat:k.lat,lng:k.lng}));
+  const line=new Polyline3DElement({altitudeMode:'CLAMP_TO_GROUND',strokeColor:'#0878df',outerColor:'#ffffff',strokeWidth:8,outerWidth:.4,drawsOccludedSegments:true});
+  line.coordinates=ground; map.append(line);
+  const arc=(a,b)=>{const pts=[];for(let j=0;j<=64;j++){const p=slerp(a,b,j/64);pts.push({lat:p.lat,lng:p.lng,altitude:11000+Math.sin(Math.PI*j/64)*180000});}return pts;};
+  [[K[0],K[4]],[K[15],K[17]]].forEach(([a,b])=>{const f=new Polyline3DElement({altitudeMode:'ABSOLUTE',strokeColor:'#4fc3ff',strokeWidth:5,drawsOccludedSegments:true});f.coordinates=arc(a,b);map.append(f);});
+  K.filter(k=>k.title&&k.hold>1).forEach(k=>{const m=new Marker3DElement({position:{lat:k.lat,lng:k.lng,altitude:120},altitudeMode:'RELATIVE_TO_GROUND',extruded:true,label:k.title});map.append(m);});
+}
+function apply(c){map.center=c.center;map.range=c.range;map.tilt=c.tilt;map.heading=((c.heading%360)+360)%360;}
+function loop(ts){
+  if(!playing)return;
+  const dt=last?Math.min(.1,(ts-last)/1000):0; last=ts;
+  t=Math.min(END,t+dt*speed);
+  const c=camAt(t); apply(c); hud(c);
+  if(t>=END){playing=false;$('toggle').textContent='▶';$('end').style.display='flex';return;}
+  requestAnimationFrame(loop);
+}
+function play(){if(t>=END)t=0;$('end').style.display='none';playing=true;last=0;$('toggle').textContent='❚❚';requestAnimationFrame(loop);}
+function pause(){playing=false;$('toggle').textContent='▶';}
+$('toggle').onclick=()=>playing?pause():play();
+$('speed').onclick=()=>{speed=speed===1?2:1;$('speed').textContent='Hız '+speed+'×';};
+$('again').onclick=()=>{t=0;play();};
+
+// anahtar: sayfa adresinde ?key= ile ya da bu cihazda kayıtlı
+function getKey(){const q=new URLSearchParams(location.search).get('key');if(q)return q;try{return localStorage.getItem('gm3dKey')||'';}catch(e){return'';}}
+$('keySave').onclick=()=>{const v=$('keyIn').value.trim();if(!v)return;try{localStorage.setItem('gm3dKey',v);}catch(e){}$('keybox').style.display='none';start();};
+async function start(){
+  const key=getKey();
+  if(!key){$('keybox').style.display='flex';$('note').textContent='İlk açılışta Google Maps anahtarı bir kez girilir; sitede gömülü gelir.';return;}
+  $('go').disabled=true;$('go').textContent='3D şehirler yükleniyor…';
+  try{await loadGoogle(key);await build();}catch(e){$('note').textContent='Harita açılamadı: '+e.message;$('go').disabled=false;$('go').textContent='✈ Tekrar dene';return;}
+  // ilk kareleri yüklemesi için kısa bekleme, sonra kalkış
+  setTimeout(()=>{$('intro').style.display='none';play();},1800);
+}
+$('go').onclick=start;
+</script>
+</body>
+</html>
